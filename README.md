@@ -22,6 +22,15 @@ Static birthday website — **HTML + CSS + vanilla JavaScript only**. No CDN, no
 
 Edit `CONFIG` at the top of `app.js` — set `yourName`, `friendshipYear`, `birthYear`.
 
+## Mobile
+
+Works on phones and tablets:
+
+- App icons scroll horizontally above the taskbar (tap to open)
+- Windows go **full width** on small screens
+- Boot screen: **Tap anywhere to skip**
+- Safe area support for notched iPhones
+
 ## Local preview
 
-Open `index.html` in your browser (double-click).
+Open `index.html` in your browser (double-click), or send the Netlify link to your phone.

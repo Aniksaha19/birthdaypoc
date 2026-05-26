@@ -270,22 +270,50 @@ function openApp(appId, options = {}) {
   if (appId === 'cake-exe') initCake();
 }
 
+function isMobileView() {
+  return window.innerWidth <= 768;
+}
+
+function layoutAppWindow(win, widthStr) {
+  const widthPx = parseInt(widthStr, 10) || 680;
+  win.dataset.width = widthStr;
+
+  if (isMobileView()) {
+    win.classList.add('app-window--mobile');
+    win.style.width = 'calc(100vw - 16px)';
+    win.style.maxWidth = 'calc(100vw - 16px)';
+    win.style.left = '8px';
+    win.style.top = `${56 + Object.keys(openWindows).length * 12}px`;
+    return;
+  }
+
+  win.classList.remove('app-window--mobile');
+  const offset = Object.keys(openWindows).length * 28;
+  const left = Math.max(16, (window.innerWidth - widthPx) / 2 + offset);
+  const top = Math.max(48, 72 + offset);
+  win.style.width = widthStr;
+  win.style.maxWidth = '95vw';
+  win.style.left = `${left}px`;
+  win.style.top = `${top}px`;
+}
+
+function relayoutOpenWindows() {
+  Object.keys(openWindows).forEach((id) => {
+    const win = openWindows[id];
+    if (win?.dataset.width) layoutAppWindow(win, win.dataset.width);
+  });
+}
+
 function createWindow(id, title, html, width = '680px', theme = 'win-theme-dark') {
   const container = document.getElementById('windows-container');
   if (!container) return null;
 
-  const offset = Object.keys(openWindows).length * 28;
-  const widthPx = parseInt(width, 10) || 680;
-  const left = Math.max(16, (window.innerWidth - widthPx) / 2 + offset);
-  const top = Math.max(48, 72 + offset);
-
   const win = document.createElement('div');
   win.className = `app-window active ${theme}`;
   win.id = `window-${id}`;
-  win.style.width = width;
-  win.style.top = `${top}px`;
-  win.style.left = `${left}px`;
   win.style.zIndex = String(windowZIndex);
+
+  layoutAppWindow(win, width);
 
   win.innerHTML = `
     <div class="window-titlebar" data-drag="${id}">
@@ -306,25 +334,50 @@ function createWindow(id, title, html, width = '680px', theme = 'win-theme-dark'
 
 function setupDrag(win, id) {
   const titlebar = win.querySelector('[data-drag]');
-  let dragging = false, startX, startY, origX, origY;
+  let dragging = false;
+  let startX, startY, origX, origY;
+
+  function startDrag(clientX, clientY) {
+    if (isMobileView()) return;
+    dragging = true;
+    focusWindow(id);
+    startX = clientX;
+    startY = clientY;
+    origX = win.offsetLeft;
+    origY = win.offsetTop;
+  }
+
+  function moveDrag(clientX, clientY) {
+    if (!dragging) return;
+    win.style.left = `${origX + clientX - startX}px`;
+    win.style.top = `${Math.max(8, origY + clientY - startY)}px`;
+  }
+
+  function endDrag() {
+    dragging = false;
+  }
 
   titlebar.addEventListener('mousedown', (e) => {
     if (e.target.closest('[data-close]') || e.target.closest('[data-minimize]')) return;
-    dragging = true;
-    focusWindow(id);
-    startX = e.clientX;
-    startY = e.clientY;
-    origX = win.offsetLeft;
-    origY = win.offsetTop;
+    startDrag(e.clientX, e.clientY);
   });
 
-  document.addEventListener('mousemove', (e) => {
-    if (!dragging) return;
-    win.style.left = `${origX + e.clientX - startX}px`;
-    win.style.top = `${origY + e.clientY - startY}px`;
-  });
+  titlebar.addEventListener('touchstart', (e) => {
+    if (e.target.closest('[data-close]') || e.target.closest('[data-minimize]')) return;
+    if (isMobileView()) return;
+    const t = e.touches[0];
+    startDrag(t.clientX, t.clientY);
+  }, { passive: true });
 
-  document.addEventListener('mouseup', () => { dragging = false; });
+  document.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+  document.addEventListener('mouseup', endDrag);
+
+  document.addEventListener('touchmove', (e) => {
+    if (!dragging || !e.touches[0]) return;
+    moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  document.addEventListener('touchend', endDrag);
 }
 
 function setupWindowButtons(win, id) {
@@ -844,6 +897,16 @@ function initDesktopIcons() {
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(relayoutOpenWindows, 150);
+});
+
+window.addEventListener('orientationchange', () => {
+  setTimeout(relayoutOpenWindows, 200);
+});
 
 // Start boot!
 runBootSequence();
