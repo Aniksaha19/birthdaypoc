@@ -226,6 +226,73 @@ body {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
+/* Desktop photo frame (wallpaper) */
+.desktop-photo-frame {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 15;
+  width: 120px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  pointer-events: none;
+}
+
+.desktop-photo-frame__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.desktop-photo-frame__caption {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.desktop-icon__img--photo {
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.desktop-icon__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.desktop-icon__img--cake-photo {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.desktop-icon__photo--cake {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.desktop-icon__cake-emoji {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  font-size: 16px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
 .welcome-banner {
   pointer-events: none;
   position: absolute;
@@ -309,6 +376,23 @@ body {
 @keyframes sparkleShift {
   from { transform: translateY(0); }
   to { transform: translateY(-20px); }
+}
+
+.birthday-wishes__photo-wrap {
+  margin-bottom: 16px;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec4899, #a855f7, #fbbf24);
+  box-shadow: 0 0 32px rgba(244, 114, 182, 0.5);
+}
+
+.birthday-wishes__photo {
+  display: block;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
 }
 
 .birthday-wishes__candles {
@@ -527,6 +611,20 @@ body {
   background: #4f46e5;
   font-size: 14px;
   font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.git-app__avatar--photo {
+  padding: 0;
+  background: #21262d;
+  border: 2px solid var(--github-border);
+}
+
+.git-app__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .git-app__title { font-weight: 600; color: #fff; }
@@ -600,6 +698,49 @@ body {
 .memory-card__emoji { font-size: 2.25rem; margin-bottom: 12px; }
 .memory-card__title { margin: 0; font-size: 14px; font-weight: 600; }
 .memory-card__desc { margin: 4px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.5); }
+
+.memory-card--photo { grid-column: 1 / -1; }
+.memory-card__img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Sagnik.jpg app */
+.photo-app { text-align: center; }
+.photo-app__hero {
+  width: 100%;
+  max-width: 280px;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.photo-app__name { margin: 0 0 6px; font-size: 1.35rem; }
+.photo-app__tagline { margin: 0 0 16px; font-size: 13px; color: rgba(255, 255, 255, 0.65); }
+
+.photo-app__facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.photo-app__facts li {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
 
 /* Friend messages */
 .messages-app { text-align: center; }
@@ -767,7 +908,97 @@ body {
 }
 
 /* Cake */
-.cake-app { text-align: center; }
+/* Cake.exe — fixed footer (blow + close), no scroll to reach buttons */
+.app-window--cake {
+  display: flex;
+  flex-direction: column;
+  max-height: min(92dvh, 620px);
+}
+
+.app-window--cake .window-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 0;
+  max-height: none;
+}
+
+.app-window--cake.app-window--mobile {
+  max-height: calc(100dvh - 16px);
+}
+
+.app-window--cake.app-window--mobile .window-content {
+  max-height: none;
+  flex: 1;
+  overflow: hidden;
+}
+
+.cake-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  text-align: center;
+}
+
+.cake-app__main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.cake-app__footer {
+  flex-shrink: 0;
+  padding: 10px 0 4px;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(80, 7, 36, 0.98);
+}
+
+.cake-app__actions {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.cake-app__photo-wrap {
+  position: relative;
+  width: 120px;
+  margin: 0 auto 10px;
+  padding: 4px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f472b6, #c084fc);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.cake-app__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cake-app__photo-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fbbf24;
+  color: #1f2937;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cake-app__photo-tags { display: none; }
 
 .cake-wow {
   display: flex;
@@ -818,8 +1049,14 @@ body {
   50% { transform: translateY(-6px); }
 }
 
-.cake-app__cmd { margin: 0 0 8px; font-family: var(--font-mono); font-size: 12px; color: rgba(249, 168, 212, 0.6); }
-.cake-visual { position: relative; width: 192px; margin: 24px auto; }
+.cake-app__cmd {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(249, 168, 212, 0.5);
+}
+
+.cake-visual { position: relative; width: 160px; margin: 8px auto 10px; }
 .cake-candles { display: flex; justify-content: center; gap: 12px; margin-bottom: 4px; }
 .cake-candle { display: flex; flex-direction: column; align-items: center; }
 .candle-flame { font-size: 18px; animation: flicker 0.15s ease-in-out infinite alternate; }
@@ -842,24 +1079,43 @@ body {
   background: #f9a8d4;
 }
 
-.cake-app__wish { margin: 0 0 16px; font-size: 1.125rem; font-weight: 600; }
+.cake-app__wish { margin: 0; font-size: 1rem; font-weight: 600; }
 
 .cake-btn {
-  padding: 10px 24px;
+  padding: 12px 16px;
   border: none;
-  border-radius: 9999px;
-  background: #ec4899;
-  color: #fff;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s, transform 0.15s;
+  min-height: 48px;
 }
 
-.cake-btn:hover { background: #f472b6; transform: scale(1.05); }
-.cake-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+.cake-btn--blow {
+  flex: 1;
+  background: #ec4899;
+  color: #fff;
+}
 
-.cake-app__status { margin: 16px 0 0; font-family: var(--font-mono); font-size: 12px; color: rgba(249, 168, 212, 0.5); }
+.cake-btn--blow:hover { background: #f472b6; }
+.cake-btn--blow:disabled { opacity: 0.6; cursor: default; }
+
+.cake-btn--close {
+  flex: 0 0 96px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cake-btn--close:hover { background: rgba(255, 255, 255, 0.2); }
+
+.cake-app__status {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(249, 168, 212, 0.55);
+}
 
 /* Confetti */
 .confetti-canvas {
@@ -960,6 +1216,26 @@ body {
     text-overflow: ellipsis;
   }
 
+  .desktop-photo-frame {
+    top: 10px;
+    right: 10px;
+    width: 88px;
+    padding: 4px;
+  }
+
+  .desktop-photo-frame__caption {
+    font-size: 8px;
+  }
+
+  .birthday-wishes__photo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .cake-app__photo-wrap {
+    width: 120px;
+  }
+
   .welcome-banner {
     top: 28%;
     width: calc(100% - 32px);
@@ -1053,13 +1329,21 @@ body {
     font-size: 15px;
   }
 
-  .cake-wow__label { font-size: 2rem; }
-  .cake-wow__sub { font-size: 14px; }
-  .cake-visual { width: 160px; }
-  .cake-btn {
-    min-height: 48px;
-    width: 100%;
-    max-width: 280px;
+  .cake-wow__label { font-size: 1.75rem; }
+  .cake-wow__sub { font-size: 13px; margin-bottom: 6px; }
+  .cake-wow { margin-bottom: 4px; }
+  .cake-app__photo-wrap { width: 96px; margin-bottom: 6px; }
+  .cake-app__cmd { display: none; }
+  .cake-visual { width: 140px; margin: 6px auto 8px; }
+  .cake-candles { gap: 8px; }
+  .candle-stick { height: 24px; }
+  .cake-layer-main { height: 48px; }
+  .cake-app__actions { gap: 6px; }
+  .cake-btn--close { flex: 0 0 84px; min-height: 48px; }
+  .cake-btn--blow { min-height: 48px; }
+
+  .app-window--cake.app-window--hero {
+    top: 8px !important;
   }
 
   .npm-header {

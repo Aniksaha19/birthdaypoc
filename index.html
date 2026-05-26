@@ -40,16 +40,27 @@
       <div id="code-rain" class="code-rain"></div>
     </div>
 
+    <div class="desktop-photo-frame" id="desktop-photo-frame">
+      <img src="Sagnik.jpeg" alt="Sagnik Ghosh" class="desktop-photo-frame__img" />
+      <span class="desktop-photo-frame__caption">🎂 Sagnik · Birthday Boy</span>
+    </div>
+
     <div id="desktop-icons" class="desktop-icons">
+      <button type="button" class="desktop-icon" data-app="sagnik-photo">
+        <div class="desktop-icon__img desktop-icon__img--photo">
+          <img src="Sagnik.jpeg" alt="Sagnik" class="desktop-icon__photo" />
+        </div>
+        <span class="desktop-icon__label">Sagnik.jpg</span>
+      </button>
       <button type="button" class="desktop-icon" data-app="git-life">
         <div class="desktop-icon__img desktop-icon__img--git">📊</div>
         <span class="desktop-icon__label">Git Life</span>
       </button>
       <button type="button" class="desktop-icon" data-app="npm-package">
         <div class="desktop-icon__img desktop-icon__img--npm-rect">
-          <span class="desktop-icon__rect-text">friend<br>forever</span>
+          <span class="desktop-icon__rect-text">sagnik<br>ghosh</span>
         </div>
-        <span class="desktop-icon__label">friend-forever</span>
+        <span class="desktop-icon__label">sagnik-ghosh</span>
       </button>
       <button type="button" class="desktop-icon" data-app="memory-gallery">
         <div class="desktop-icon__img desktop-icon__img--gallery">🖼️</div>
@@ -60,7 +71,10 @@
         <span class="desktop-icon__label">Friend Messages</span>
       </button>
       <button type="button" class="desktop-icon" data-app="cake-exe">
-        <div class="desktop-icon__img desktop-icon__img--cake">🎂</div>
+        <div class="desktop-icon__img desktop-icon__img--cake desktop-icon__img--cake-photo">
+          <img src="Sagnik.jpeg" alt="" class="desktop-icon__photo desktop-icon__photo--cake" aria-hidden="true" />
+          <span class="desktop-icon__cake-emoji" aria-hidden="true">🎂</span>
+        </div>
         <span class="desktop-icon__label">Cake.exe</span>
       </button>
     </div>
@@ -73,6 +87,9 @@
     <!-- Happy wishes overlay (after Cake.exe) -->
     <div id="birthday-wishes" class="birthday-wishes hidden" aria-hidden="true">
       <div class="birthday-wishes__sparkles" aria-hidden="true"></div>
+      <div class="birthday-wishes__photo-wrap">
+        <img id="wishes-photo" src="Sagnik.jpeg" alt="Sagnik Ghosh" class="birthday-wishes__photo" />
+      </div>
       <div class="birthday-wishes__candles" id="wishes-candles"></div>
       <h2 id="wishes-title" class="birthday-wishes__title">Happy Birthday!</h2>
       <p id="wishes-message" class="birthday-wishes__message"></p>

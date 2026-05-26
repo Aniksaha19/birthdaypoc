@@ -1,32 +1,41 @@
 // ═══════════════════════════════════════════════════════════════
 //  🎂 PERSONALIZE HERE — Edit these values for your friend!
 // ═══════════════════════════════════════════════════════════════
+const PHOTO = 'Sagnik.jpeg';
+
 const CONFIG = {
   friendName: 'Sagnik Ghosh',
   friendFirstName: 'Sagnik',
   yourName: 'Your Name',        // ← put your name here
-  friendshipYear: 2005,         // Year you became friends
-  birthYear: 1990,              // Approx birth year (for timeline)
+  friendshipYear: 2005,
+  birthYear: 1990,
+  photo: PHOTO,
+  sidechiks: 'Chomchomi & the Sidechiks crew',
   birthdayMessage: null,
 };
 
+function photoImg(className, alt) {
+  const a = alt || CONFIG.friendName;
+  return `<img src="${CONFIG.photo}" alt="${a}" class="${className}" loading="lazy" decoding="async" />`;
+}
+
 CONFIG.birthdayMessage = `Hey ${CONFIG.friendFirstName}! 🎉
 
-We've been debugging life together since childhood — through playground adventures, late-night coding sessions, and every merge conflict life threw at us.
+We've been debugging life together since childhood — playground to production, zero downtime friendship.
 
-You're not just my friend forever, you're the most reliable dependency I've ever had. No rollback needed.
+You're a hardcore ML enthusiast who talks gradients like normal people talk about the weather. And let's be honest — the Sidechiks squad with ${CONFIG.sidechiks}? Absolute legendary DLC. Chomchomi approves. 😄
 
-Here's to another year of clean commits, zero downtime, and infinite happiness.
+You're the most reliable dependency I've ever had. No rollback needed.
 
-Happy Birthday, legend! 🚀`;
+Happy Birthday, legend! May your loss curves only go down (the good way). 🚀🧠`;
 
 function getCurrentAge() {
   return new Date().getFullYear() - CONFIG.birthYear;
 }
 
 const NPM_PACKAGE = {
-  name: 'friend-forever',
-  description: `The world's most reliable package. Installs ${CONFIG.friendFirstName} Ghosh — Senior Software Engineer, childhood legend, and a friend forever.`,
+  name: 'sagnik-ghosh',
+  description: `Installs ${CONFIG.friendFirstName} Ghosh — Senior SWE, hardcore ML enthusiast, Sidechiks™ certified (feat. ${CONFIG.sidechiks}), childhood legend.`,
   weeklyDownloads: 2847291,
   license: 'MIT-AND-ETERNAL-FRIENDSHIP',
 };
@@ -46,10 +55,13 @@ function getNpmVersions() {
 
 const NPM_DEPENDENCIES = [
   { name: 'loyalty', range: '^∞.0.0', desc: 'Never unpins, zero downtime' },
-  { name: 'humor', range: '>=999.0.0', desc: 'Peak dad-joke compatibility' },
-  { name: 'coffee', range: '*', desc: 'Required peer for late-night debugging' },
+  { name: 'tensorflow', range: '^2.x', desc: 'Hardcore ML mode: always on' },
+  { name: 'pytorch', range: 'nightly', desc: 'Because stable is boring' },
+  { name: 'sidechiks', range: `peer:${CONFIG.sidechiks}`, desc: 'Squad goals · mandatory fun' },
+  { name: 'chomchomi', range: '>=1.0.0', desc: 'Sidechiks core dependency — do not remove' },
+  { name: 'humor', range: '>=999.0.0', desc: 'Peak dad-joke & meme compatibility' },
+  { name: 'coffee', range: '*', desc: 'GPU training fuel & debugging serum' },
   { name: 'childhood-memories', range: `~${CONFIG.friendshipYear}.0.0`, desc: 'Shared cache since day one' },
-  { name: 'debugging-skills', range: '^10.0.0', desc: 'Patches life bugs on call' },
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -59,14 +71,17 @@ const BOOT_LOGS = [
   { text: '[OK] Initializing Birthday Kernel 5.26.0...', cls: 'boot-ok', delay: 400 },
   { text: '[OK] Loading childhood memory modules... 847 MB recovered', cls: 'boot-ok', delay: 350 },
   { text: `[OK] Mounting /dev/friendship — linked since ${CONFIG.friendshipYear}`, cls: 'boot-info', delay: 300 },
-  { text: `[OK] User profile: ${CONFIG.friendName} (Senior Software Engineer)`, cls: 'boot-info', delay: 350 },
-  { text: '[OK] Skills detected: JavaScript, TypeScript, Node.js, Debugging, Bad Jokes', cls: 'boot-dim', delay: 250 },
-  { text: `[OK] Friend forever module loaded: ${CONFIG.yourName}.dll`, cls: 'boot-ok', delay: 300 },
+  { text: `[OK] User profile: ${CONFIG.friendName} (Senior SWE · ML enthusiast)`, cls: 'boot-info', delay: 350 },
+  { text: `[OK] Loading ${CONFIG.photo} ... profile picture mounted ✓`, cls: 'boot-ok', delay: 280 },
+  { text: '[OK] Skills: JavaScript, TypeScript, ML, TensorFlow, PyTorch, Bad Jokes', cls: 'boot-dim', delay: 250 },
+  { text: `[OK] Sidechiks module loaded — ${CONFIG.sidechiks} online 🍜`, cls: 'boot-info', delay: 300 },
+  { text: '[OK] Chomchomi.dll — verified authentic (100% chaos, 100% love)', cls: 'boot-dim', delay: 280 },
+  { text: `[OK] Friendship module loaded: ${CONFIG.yourName}.dll`, cls: 'boot-ok', delay: 300 },
   { text: '[OK] Running life diagnostics... 0 critical bugs found ✓', cls: 'boot-success', delay: 400 },
   { text: '[OK] Happiness.service started — status: MAXIMUM', cls: 'boot-success', delay: 300 },
   { text: '[OK] Cake.exe queued — will open FIRST (surprise mode 🎂)', cls: 'boot-warn', delay: 250 },
   { text: '[OK] Git Life repository mounted at ~/memories', cls: 'boot-dim', delay: 300 },
-  { text: `[OK] npm publish friend-forever@${getCurrentAge()}.0.0 — ${NPM_PACKAGE.weeklyDownloads.toLocaleString()} weekly downloads`, cls: 'boot-info', delay: 350 },
+  { text: `[OK] npm publish sagnik-ghosh@${getCurrentAge()}.0.0 — ${NPM_PACKAGE.weeklyDownloads.toLocaleString()} weekly downloads`, cls: 'boot-info', delay: 350 },
   { text: '', cls: '', delay: 200 },
   { text: `>>> Launching Birthday Desktop for ${CONFIG.friendName}...`, cls: 'boot-success', delay: 500 },
   { text: '>>> SYSTEM READY. Welcome to your special day! 🎂', cls: 'boot-success', delay: 600 },
@@ -76,22 +91,25 @@ const BOOT_LOGS = [
 const LIFE_COMMITS = [
   { hash: 'a1b2c3d', msg: 'Born into the world v1.0.0 🌍', date: `${CONFIG.birthYear}-01-15`, level: 4 },
   { hash: 'e4f5g6h', msg: 'First day of school — init education branch', date: `${CONFIG.birthYear + 5}-09-01`, level: 2 },
-  { hash: 'i7j8k9l', msg: 'Met friend forever — merged friendship branch with ' + CONFIG.yourName, date: `${CONFIG.friendshipYear}-06-20`, level: 4 },
+  { hash: 'i7j8k9l', msg: 'Met bestie — merged friendship branch with ' + CONFIG.yourName, date: `${CONFIG.friendshipYear}-06-20`, level: 4 },
   { hash: 'm0n1o2p', msg: 'First "Hello, World!" program — career path unlocked', date: `${CONFIG.birthYear + 12}-03-10`, level: 3 },
   { hash: 'q3r4s5t', msg: 'Graduated high school — major version bump v2.0.0', date: `${CONFIG.birthYear + 18}-06-15`, level: 3 },
   { hash: 'u6v7w8x', msg: 'First software engineering job — production deploy', date: `${CONFIG.birthYear + 22}-08-01`, level: 4 },
   { hash: 'y9z0a1b', msg: 'Promoted to Senior Software Engineer 🚀', date: `${CONFIG.birthYear + 28}-01-10`, level: 4 },
-  { hash: 'c2d3e4f', msg: 'Still friends forever with ' + CONFIG.yourName + ' — zero merge conflicts', date: `${new Date().getFullYear()}-01-01`, level: 4 },
+  { hash: 'ml9x2k1', msg: 'Went full ML mode — loss curves became personality', date: `${CONFIG.birthYear + 26}-04-01`, level: 4 },
+  { hash: 'sd7c4h1', msg: 'Joined Sidechiks™ — merged with ' + CONFIG.sidechiks, date: `${CONFIG.birthYear + 24}-11-15`, level: 4 },
+  { hash: 'c2d3e4f', msg: 'Still tight with ' + CONFIG.yourName + ' — zero merge conflicts', date: `${new Date().getFullYear()}-01-01`, level: 4 },
   { hash: 'g5h6i7j', msg: `Happy Birthday ${CONFIG.friendFirstName}! 🎂🎉 — release v${new Date().getFullYear() - CONFIG.birthYear}.0.0`, date: new Date().toISOString().slice(0, 10), level: 4 },
 ];
 
 const MEMORIES = [
+  { photo: true, title: 'The Birthday Boy', desc: 'Sagnik Ghosh — certified legend.' },
+  { emoji: '🧠', title: 'ML Enthusiast Mode', desc: 'When he says "just one more epoch" at 3 AM and means it.' },
+  { emoji: '🍜', title: 'Sidechiks Squad', desc: `Late-night plans with ${CONFIG.sidechiks} — chaos, chai, and pure gold.` },
   { emoji: '🏫', title: 'School Days', desc: 'Where it all started — shared lunches and secret notes.' },
-  { emoji: '⚽', title: 'Playground Adventures', desc: 'Every game we played, we played as a team.' },
   { emoji: '💻', title: 'First Code Together', desc: 'Two kids with a dream and a broken computer.' },
-  { emoji: '🌙', title: 'Late Night Talks', desc: 'Debugging life problems over chai at 2 AM.' },
-  { emoji: '🎮', title: 'Gaming Sessions', desc: 'Co-op mode: always on, never disconnected.' },
-  { emoji: '🎓', title: 'Career Wins', desc: 'Celebrating every promotion like our own.' },
+  { emoji: '🌙', title: 'Late Night Talks', desc: 'Debugging life & hypothetically overfitting jokes.' },
+  { emoji: '🎓', title: 'Career Wins', desc: 'Senior SWE unlocked — we knew you would.' },
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -191,7 +209,13 @@ function showBirthdayWishesOverlay() {
     wishesTitle.textContent = `Happy Birthday, ${CONFIG.friendFirstName}! 🎂`;
   }
   if (wishesMessage) {
-    wishesMessage.textContent = `WOW — what a year, ${CONFIG.friendFirstName}! May your code always compile, your coffee stay hot, and our friendship stay on \`main\` forever.`;
+    wishesMessage.textContent = `WOW — ${CONFIG.friendFirstName}! Hardcore ML brain, Sidechiks heart (${CONFIG.sidechiks}), and an absolute legend. May your models converge and your birthday be overfitting-level amazing!`;
+  }
+
+  const wishesPhoto = document.getElementById('wishes-photo');
+  if (wishesPhoto && wishesPhoto.tagName === 'IMG') {
+    wishesPhoto.src = CONFIG.photo;
+    wishesPhoto.alt = CONFIG.friendName;
   }
 
   overlay.classList.remove('hidden');
@@ -260,6 +284,11 @@ function openApp(appId, options = {}) {
     win.classList.add('app-window--hero');
   }
 
+  if (appId === 'cake-exe') {
+    win.classList.add('app-window--cake');
+    layoutAppWindow(win, content.width);
+  }
+
   openWindows[appId] = win;
   addTaskbarPill(appId, content.title, content.icon);
   focusWindow(appId);
@@ -267,6 +296,7 @@ function openApp(appId, options = {}) {
   if (appId === 'git-life') initGitLife();
   if (appId === 'npm-package') setTimeout(initNpmPackage, 50);
   if (appId === 'memory-gallery') setTimeout(initMemoryGallery, 50);
+  if (appId === 'sagnik-photo') { /* static content */ }
   if (appId === 'cake-exe') initCake();
 }
 
@@ -283,7 +313,12 @@ function layoutAppWindow(win, widthStr) {
     win.style.width = 'calc(100vw - 16px)';
     win.style.maxWidth = 'calc(100vw - 16px)';
     win.style.left = '8px';
-    win.style.top = `${56 + Object.keys(openWindows).length * 12}px`;
+    if (win.classList.contains('app-window--cake')) {
+      win.style.top = '8px';
+      win.style.maxHeight = 'calc(100dvh - 16px)';
+    } else {
+      win.style.top = `${56 + Object.keys(openWindows).length * 12}px`;
+    }
     return;
   }
 
@@ -486,7 +521,7 @@ function getAppContent(appId) {
       html: `
         <div class="git-app">
           <div class="git-app__header">
-            <div class="git-app__avatar">SG</div>
+            <div class="git-app__avatar git-app__avatar--photo">${photoImg('git-app__avatar-img', CONFIG.friendName)}</div>
             <div>
               <div class="git-app__title">${CONFIG.friendName}'s Life Repository</div>
               <div class="git-app__meta">${LIFE_COMMITS.length} commits · main branch · Always shipping 🚀</div>
@@ -500,6 +535,25 @@ function getAppContent(appId) {
             </div>
             <div id="commit-log"></div>
           </div>
+        </div>
+      `,
+    },
+    'sagnik-photo': {
+      title: 'Sagnik.jpg',
+      icon: '📷',
+      width: '420px',
+      theme: 'win-theme-dark',
+      html: `
+        <div class="photo-app">
+          ${photoImg('photo-app__hero', CONFIG.friendName)}
+          <h2 class="photo-app__name">${CONFIG.friendName}</h2>
+          <p class="photo-app__tagline">Senior SWE · Hardcore ML enthusiast · Sidechiks™</p>
+          <ul class="photo-app__facts">
+            <li>🧠 Trains models for fun. Actually enjoys reading papers.</li>
+            <li>🍜 Proud member of <strong>Sidechiks</strong> with ${CONFIG.sidechiks}</li>
+            <li>😂 Chomchomi-certified chaos &amp; comedy module installed</li>
+            <li>💻 Childhood bestie — best commit of my life</li>
+          </ul>
         </div>
       `,
     },
@@ -529,7 +583,7 @@ function getAppContent(appId) {
       `,
     },
     'npm-package': {
-      title: 'npm — friend-forever',
+      title: 'npm — sagnik-ghosh',
       icon: '📦',
       width: '800px',
       theme: 'win-theme-light',
@@ -608,22 +662,33 @@ function getAppContent(appId) {
       theme: 'win-theme-pink',
       html: `
         <div class="cake-app" id="cake-container">
-          <div id="cake-wow" class="cake-wow">
-            <span class="cake-wow__label">WOW!</span>
-            <span class="cake-wow__emoji">🎉✨</span>
-          </div>
-          <p class="cake-wow__sub">Hey ${CONFIG.friendFirstName} — your birthday surprise starts here!</p>
-          <p class="cake-app__cmd">Executing: cake.exe --birthday-mode --priority=first</p>
-          <div class="cake-visual" id="cake-visual">
-            <div class="cake-candles" id="candles">
-              ${[1, 2, 3, 4, 5].map(() => '<div class="cake-candle"><div class="candle-flame">🔥</div><div class="candle-stick"></div></div>').join('')}
+          <div class="cake-app__main">
+            <div id="cake-wow" class="cake-wow">
+              <span class="cake-wow__label">WOW!</span>
+              <span class="cake-wow__emoji">🎉✨</span>
             </div>
-            <div class="cake-layer-main"></div>
-            <div class="cake-layer-bottom"></div>
+            <p class="cake-wow__sub">Hey ${CONFIG.friendFirstName} — surprise time!</p>
+            <div class="cake-app__photo-wrap">
+              ${photoImg('cake-app__photo', 'Birthday boy ' + CONFIG.friendFirstName)}
+              <span class="cake-app__photo-badge">👑</span>
+            </div>
+            <p class="cake-app__cmd">cake.exe --birthday-mode</p>
+            <div class="cake-visual" id="cake-visual">
+              <div class="cake-candles" id="candles">
+                ${[1, 2, 3, 4, 5].map(() => '<div class="cake-candle"><div class="candle-flame">🔥</div><div class="candle-stick"></div></div>').join('')}
+              </div>
+              <div class="cake-layer-main"></div>
+              <div class="cake-layer-bottom"></div>
+            </div>
+            <p class="cake-app__wish">🕯️ Make a wish, ${CONFIG.friendFirstName}!</p>
           </div>
-          <p class="cake-app__wish">🕯️ Make a wish, ${CONFIG.friendFirstName}!</p>
-          <button type="button" id="blow-candles" class="cake-btn">🌬️ Blow Out the Candles</button>
-          <p id="cake-status" class="cake-app__status">Status: 5 candles lit · Birthday OS waiting...</p>
+          <div class="cake-app__footer">
+            <p id="cake-status" class="cake-app__status">5 candles lit · tap below</p>
+            <div class="cake-app__actions">
+              <button type="button" id="blow-candles" class="cake-btn cake-btn--blow">🌬️ Blow Candles</button>
+              <button type="button" id="cake-close-btn" class="cake-btn cake-btn--close">✕ Close</button>
+            </div>
+          </div>
         </div>
       `,
     },
@@ -750,13 +815,21 @@ function initMemoryGallery() {
   if (!grid) return;
   MEMORIES.forEach((m, i) => {
     const card = document.createElement('div');
-    card.className = 'memory-card';
+    card.className = 'memory-card' + (m.photo ? ' memory-card--photo' : '');
     card.style.animationDelay = `${i * 0.1}s`;
-    card.innerHTML = `
-      <div class="memory-card__emoji">${m.emoji}</div>
-      <h3 class="memory-card__title">${m.title}</h3>
-      <p class="memory-card__desc">${m.desc}</p>
-    `;
+    if (m.photo) {
+      card.innerHTML = `
+        ${photoImg('memory-card__img', m.title)}
+        <h3 class="memory-card__title">${m.title}</h3>
+        <p class="memory-card__desc">${m.desc}</p>
+      `;
+    } else {
+      card.innerHTML = `
+        <div class="memory-card__emoji">${m.emoji}</div>
+        <h3 class="memory-card__title">${m.title}</h3>
+        <p class="memory-card__desc">${m.desc}</p>
+      `;
+    }
     grid.appendChild(card);
   });
 }
@@ -766,8 +839,17 @@ function initMemoryGallery() {
 // ═══════════════════════════════════════════════════════════════
 function initCake() {
   const btn = document.getElementById('blow-candles');
+  const closeBtn = document.getElementById('cake-close-btn');
   if (!btn || btn.dataset.bound) return;
   btn.dataset.bound = '1';
+
+  if (closeBtn && !closeBtn.dataset.bound) {
+    closeBtn.dataset.bound = '1';
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeApp('cake-exe');
+    });
+  }
 
   btn.addEventListener('click', () => {
     const candles = document.getElementById('candles');
@@ -850,7 +932,7 @@ function animateConfetti(ctx, canvas) {
 // ═══════════════════════════════════════════════════════════════
 function generateCodeRain() {
   const el = document.getElementById('code-rain');
-  const snippets = ['const joy = true;', 'if (friend) hug();', 'while(alive) code();', 'git push origin life;', 'return happiness;', 'npm install cake', 'console.log("🎂");', 'export default Sagnik;'];
+  const snippets = ['const joy = true;', 'if (friend) hug();', 'model.fit(epochs=999);', 'Sidechiks.assemble();', 'git push origin life;', 'npm install cake', 'console.log("🎂");', 'export default Sagnik;'];
   let text = '';
   for (let i = 0; i < 200; i++) {
     text += snippets[Math.floor(Math.random() * snippets.length)] + '  ';

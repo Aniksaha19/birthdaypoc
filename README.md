@@ -9,6 +9,9 @@ Static birthday website — **HTML + CSS + vanilla JavaScript only**. No CDN, no
 | `index.html` | Page structure |
 | `styles.css` | All styles (no Tailwind) |
 | `app.js` | All logic (no external libraries) |
+| `Sagnik.jpeg` | Profile photo (desktop, Cake.exe, gallery) |
+
+**Deploy all files together** — including `Sagnik.jpeg` — or the photos won't show on Netlify.
 
 ## Deploy to Netlify
 
