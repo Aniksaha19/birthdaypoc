@@ -1,0 +1,27 @@
+# Happy Birthday, Sagnik Ghosh 🎂
+
+Static birthday website — **HTML + CSS + vanilla JavaScript only**. No CDN, no build step. Ready for [Netlify](https://www.netlify.com).
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure |
+| `styles.css` | All styles (no Tailwind) |
+| `app.js` | All logic (no external libraries) |
+
+## Deploy to Netlify
+
+1. Go to [app.netlify.com/drop](https://app.netlify.com/drop)
+2. Drag this folder (or zip it)
+3. Share the URL with Sagnik
+
+**Build command:** empty · **Publish directory:** `.`
+
+## Personalize
+
+Edit `CONFIG` at the top of `app.js` — set `yourName`, `friendshipYear`, `birthYear`.
+
+## Local preview
+
+Open `index.html` in your browser (double-click).

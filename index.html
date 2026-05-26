@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Happy Birthday, Sagnik Ghosh — a dev-themed birthday surprise." />
+  <title>Happy Birthday, Sagnik Ghosh 🎂</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-screen__body">
+      <div id="boot-header" class="boot-header">
+        <pre class="boot-ascii"> ██████╗ ██╗██████╗ ████████╗██╗  ██╗██████╗  █████╗ ██╗   ██╗     ██████╗ ███████╗
+ ██╔══██╗██║██╔══██╗╚══██╔══╝██║  ██║██╔══██╗██╔══██╗╚██╗ ██╔╝    ██╔═══██╗██╔════╝
+ ██████╔╝██║██████╔╝   ██║   ███████║██║  ██║███████║ ╚████╔╝     ██║   ██║███████╗
+ ██╔══██╗██║██╔══██╗   ██║   ██╔══██║██║  ██║██╔══██║  ╚██╔╝      ██║   ██║╚════██║
+ ██████╔╝██║██████╔╝   ██║   ██║  ██║██████╔╝██║  ██║   ██║       ╚██████╔╝███████║
+ ╚═════╝ ╚═╝╚═════╝    ╚═╝   ╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝   ╚═╝        ╚═════╝ ╚══════╝</pre>
+        <p class="boot-subtitle">Birthday OS v26.05.2026 — Built with friendship &amp; code</p>
+      </div>
+      <div id="boot-log" class="boot-log"></div>
+      <div id="boot-cursor-line" class="boot-cursor-line">
+        <span id="boot-prompt">&gt;</span>
+        <span id="boot-cursor" class="boot-cursor"></span>
+      </div>
+    </div>
+    <div class="boot-footer">Press any key or click to skip boot sequence...</div>
+  </div>
+
+  <!-- DESKTOP -->
+  <div id="desktop" class="desktop hidden">
+    <div class="desktop-wallpaper">
+      <div class="desktop-wallpaper__glow"></div>
+      <div id="code-rain" class="code-rain"></div>
+    </div>
+
+    <div id="desktop-icons" class="desktop-icons">
+      <button type="button" class="desktop-icon" data-app="git-life">
+        <div class="desktop-icon__img desktop-icon__img--git">📊</div>
+        <span class="desktop-icon__label">Git Life</span>
+      </button>
+      <button type="button" class="desktop-icon" data-app="npm-package">
+        <div class="desktop-icon__img desktop-icon__img--npm-rect">
+          <span class="desktop-icon__rect-text">friend<br>forever</span>
+        </div>
+        <span class="desktop-icon__label">friend-forever</span>
+      </button>
+      <button type="button" class="desktop-icon" data-app="memory-gallery">
+        <div class="desktop-icon__img desktop-icon__img--gallery">🖼️</div>
+        <span class="desktop-icon__label">Memory Gallery</span>
+      </button>
+      <button type="button" class="desktop-icon" data-app="friend-messages">
+        <div class="desktop-icon__img desktop-icon__img--messages">💌</div>
+        <span class="desktop-icon__label">Friend Messages</span>
+      </button>
+      <button type="button" class="desktop-icon" data-app="cake-exe">
+        <div class="desktop-icon__img desktop-icon__img--cake">🎂</div>
+        <span class="desktop-icon__label">Cake.exe</span>
+      </button>
+    </div>
+
+    <div id="welcome-banner" class="welcome-banner">
+      <h1 id="welcome-title" class="welcome-banner__title">Happy Birthday!</h1>
+      <p id="welcome-sub" class="welcome-banner__sub">Your system is ready. Explore the apps below.</p>
+    </div>
+
+    <!-- Happy wishes overlay (after Cake.exe) -->
+    <div id="birthday-wishes" class="birthday-wishes hidden" aria-hidden="true">
+      <div class="birthday-wishes__sparkles" aria-hidden="true"></div>
+      <div class="birthday-wishes__candles" id="wishes-candles"></div>
+      <h2 id="wishes-title" class="birthday-wishes__title">Happy Birthday!</h2>
+      <p id="wishes-message" class="birthday-wishes__message"></p>
+      <p class="birthday-wishes__hint">🕯️ Candles are lit — make a wish, then step into your Birthday OS</p>
+      <button type="button" id="enter-birthday-os" class="birthday-wishes__btn">✨ Enter Birthday OS</button>
+    </div>
+
+    <div id="windows-container" aria-hidden="true"></div>
+
+    <footer class="taskbar">
+      <div class="taskbar__logo">B</div>
+      <div class="taskbar__divider"></div>
+      <div id="taskbar-apps" class="taskbar__apps"></div>
+      <div id="clock" class="taskbar__clock"></div>
+    </footer>
+  </div>
+
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
